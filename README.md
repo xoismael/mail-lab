@@ -30,7 +30,7 @@ mydestination = example.com, localhost, localhost.localdomain   <-- example.com 
 
 ```
 example.com  MX 10 mail.example.com.   -> 172.28.77.11 (hop2)
-attacker.tld MX 10 mail.attacker.tld.  -> 172.28.77.10 (sink)
+forbidden.tld MX 10 mail.forbidden.tld.  -> 172.28.77.10 (sink)
 ```
 
 ### Fixed IPs

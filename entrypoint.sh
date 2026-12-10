@@ -2,14 +2,14 @@
 set -euo pipefail
 
 # ---------------------------------------------------------------------------
-# Role: "sink" = final capture server (stands in for attacker.tld's MX).
+# Role: "sink" = final capture server (stands in for forbidden.tld's MX).
 # Role: "mta"  = a Postfix instance (hop1 or hop2).
 # ---------------------------------------------------------------------------
 if [ "${MODE:-mta}" = "sink" ]; then
   exec bash
 fi
 
-# Role: "dns" = local authoritative DNS for example.com / attacker.tld MX.
+# Role: "dns" = local authoritative DNS for example.com / forbidden.tld MX.
 if [ "${MODE:-mta}" = "dns" ]; then
   cat > /etc/dnsmasq.conf <<EOF
 no-resolv
@@ -19,22 +19,22 @@ server=${DNS_UPSTREAM:-1.1.1.1}
 log-queries
 log-facility=-
 local=/example.com/
-local=/attacker.tld/
+local=/forbidden.tld/
 local=/77.28.172.in-addr.arpa/
 mx-host=example.com,mail.example.com,10
-mx-host=attacker.tld,mail.attacker.tld,10
+mx-host=forbidden.tld,mail.forbidden.tld,10
 host-record=mail.example.com,${IP_HOP2:-172.28.77.11}
-host-record=mail.attacker.tld,${IP_SINK:-172.28.77.10}
+host-record=mail.forbidden.tld,${IP_SINK:-172.28.77.10}
 host-record=example.com,${IP_HOP2:-172.28.77.11}
-host-record=attacker.tld,${IP_SINK:-172.28.77.10}
-ptr-record=10.77.28.172.in-addr.arpa,mail.attacker.tld
+host-record=forbidden.tld,${IP_SINK:-172.28.77.10}
+ptr-record=10.77.28.172.in-addr.arpa,mail.forbidden.tld
 ptr-record=11.77.28.172.in-addr.arpa,mail.example.com
 ptr-record=12.77.28.172.in-addr.arpa,hop1.lab.test
 ptr-record=53.77.28.172.in-addr.arpa,dns.lab
 EOF
   echo "=== dnsmasq starting ==="
   echo "    example.com  MX -> mail.example.com (${IP_HOP2:-172.28.77.11})"
-  echo "    attacker.tld MX -> mail.attacker.tld (${IP_SINK:-172.28.77.10})"
+  echo "    forbidden.tld MX -> mail.forbidden.tld (${IP_SINK:-172.28.77.10})"
   exec dnsmasq -k --conf-file=/etc/dnsmasq.conf
 fi
 

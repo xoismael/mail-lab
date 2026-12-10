@@ -34,7 +34,7 @@ start_dns() {
 
 start_sink() {
   docker rm -f "$SINK" >/dev/null 2>&1 || true
-  docker run -dit --name "$SINK" --network "$NET" --ip "$IP_SINK" --hostname mail.attacker.tld \
+  docker run -dit --name "$SINK" --network "$NET" --ip "$IP_SINK" --hostname mail.forbidden.tld \
     -p 127.0.0.1:12525:25 \
     -e MODE=sink "$IMAGE" >/dev/null
 }
@@ -73,7 +73,7 @@ case "${1:-help}" in
     docker network create "$NET" --subnet 172.28.77.0/24 >/dev/null 2>&1 || true
     echo "starting dns (MX overrides)..."
     start_dns
-    echo "starting sink container (mail.attacker.tld)..."
+    echo "starting sink container (mail.forbidden.tld)..."
     start_sink
     echo "starting hop2 (example.com MX)..."
     start_hop2 yes
