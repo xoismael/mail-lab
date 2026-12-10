@@ -9,6 +9,12 @@ This lab is setup with the help of DeepSeek V4.1 Flash Free.
 
 Everything else (Postfix, Python, dnsmasq) is built into the image.
 
+## Get started
+
+```bash
+./lab.sh up            # build + start containers 
+./lab.sh down          # remove containers + network
+./lab.sh ps            # container status
 
 ---
 
@@ -43,11 +49,4 @@ forbidden.tld MX 10 mail.forbidden.tld.  -> 172.28.77.10 (sink)
 | `lab-dns`  | 172.28.77.53 | 127.0.0.1:1053 → 53 |
 
 ---
-
-## Command reference
-
-```bash
-./lab.sh up            # build + start containers (sink container is an idle bash shell)
-./lab.sh down          # remove containers + network
-./lab.sh ps            # container status
 
