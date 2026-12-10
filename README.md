@@ -15,8 +15,7 @@ Everything else (Postfix, Python, dnsmasq) is built into the image.
 ./lab.sh up            # build + start containers 
 ./lab.sh down          # remove containers + network
 ./lab.sh ps            # container status
-
----
+```
 
 ### Effective config (default)
 
